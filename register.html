@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create account — Auth Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="page">
+  <div class="access-card">
+    <div class="access-strip">
+      <span>AUTH.SESSION // NEW USER</span>
+      <span class="status-dot" aria-hidden="true"></span>
+    </div>
+    <div class="card-body">
+      <p class="eyebrow">Step 1 of 1</p>
+      <h1>Create your account</h1>
+      <p class="lede">Register with a username, email, and password. Passwords are hashed before storage — never stored in plain text.</p>
+
+      <form id="register-form" data-submit-label="Create account" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" minlength="3" maxlength="50" pattern="[a-zA-Z0-9_]+" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" minlength="8" autocomplete="new-password" required>
+        </div>
+        <div class="field">
+          <label for="confirm_password">Confirm password</label>
+          <input type="password" id="confirm_password" name="confirm_password" minlength="8" autocomplete="new-password" required>
+        </div>
+
+        <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+
+        <button type="submit" class="btn btn-primary">Create account</button>
+      </form>
+
+      <p class="switch-link">Already have an account? <a href="login.html">Log in</a></p>
+    </div>
+  </div>
+</main>
+
+<script src="assets/app.js"></script>
+<script>
+  handleFormSubmit('register-form', 'register.php', () => {
+    setTimeout(() => { window.location.href = 'login.html'; }, 1400);
+  });
+</script>
+</body>
+</html>

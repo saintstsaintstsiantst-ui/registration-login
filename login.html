@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — Auth Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="page">
+  <div class="access-card">
+    <div class="access-strip">
+      <span>AUTH.SESSION // RETURNING</span>
+      <span class="status-dot" aria-hidden="true"></span>
+    </div>
+    <div class="card-body">
+      <p class="eyebrow">Welcome back</p>
+      <h1>Log in</h1>
+      <p class="lede">Enter your username or email and your password.</p>
+
+      <form id="login-form" data-submit-label="Log in" novalidate>
+        <div class="field">
+          <label for="identifier">Username or email</label>
+          <input type="text" id="identifier" name="identifier" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" required>
+        </div>
+
+        <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+
+        <button type="submit" class="btn btn-primary">Log in</button>
+      </form>
+
+      <p class="switch-link">Need an account? <a href="register.html">Create one</a></p>
+    </div>
+  </div>
+</main>
+
+<script src="assets/app.js"></script>
+<script>
+  handleFormSubmit('login-form', 'login.php', (data) => {
+    setTimeout(() => { window.location.href = data.redirect || 'dashboard.php'; }, 700);
+  });
+</script>
+</body>
+</html>
